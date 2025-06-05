@@ -103,7 +103,7 @@ curl -X POST "https://o2.mail.ru/token" -d "grant_type=authorization_code&code=�
 ```
 
 **Как сделать в Postman:**
-1.  Выберите метод `POST`.
+1.  Выберите метод `POST`
 2.  Введите URL: `https://o2.mail.ru/token`
 3.  Перейдите на вкладку "Authorization"
     *   Type: `Basic Auth`
