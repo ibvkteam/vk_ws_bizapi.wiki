@@ -1,13 +1,14 @@
 
-Руководство по использованию API сервиса biz.mail.ru. Эта инструкция поможет вам разобраться с процессом авторизации и выполнения запросов к API.
+Руководство по использованию API сервиса **biz.mail.ru**. Эта инструкция поможет вам разобраться с процессом авторизации и выполнения запросов к API.
 
 
+---
 
 ### 1. Введение <a name="введение"></a>
 
 #### Что такое API? <a name="что-такое-api"></a>
 
-API (Application Programming Interface) — это набор правил и протоколов, который позволяет различным программам "общаться" друг с другом. Сервис biz.mail.ru предоставляет API для управления почтой, доменами, пользователями, личными хранилищами и другими функциями.
+API (Application Programming Interface) — это набор правил и протоколов, который позволяет различным программам "общаться" друг с другом. Сервис **biz.mail.ru** предоставляет API для управления почтой, доменами, пользователями, личными хранилищами и другими функциями.
 
 ---
 
@@ -45,21 +46,21 @@ Postman — это популярное приложение с графичес
 
 ### 3. OAuth 2.0 Авторизация <a name="oauth-20-авторизация"></a>
 
-Для доступа к API biz.mail.ru используется протокол OAuth 2.0. Это стандартный способ предоставления приложению доступа к ресурсам пользователя без передачи логина и пароля напрямую. 
+Для доступа к API **biz.mail.ru** используется протокол OAuth 2.0. Это стандартный способ предоставления приложению доступа к ресурсам пользователя без передачи логина и пароля напрямую. 
 Процесс состоит из нескольких шагов:
 
-Для примеров будем использовать следующие данные (предоставлены в документации https://biz.mail.ru/developer/oauth.html):
+Для получения токенов `refresh_token` и `access_token` нужно использовать следующие данные (предоставлены в документации https://biz.mail.ru/developer/oauth.html):
 *   `client_id`: `J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5`
 *   `client_secret`: `dJyVVMrC2cPftztWdXHjukt2SY97SZMT`
 *   `redirect_uri`: `https://localhost` 
 
 #### Шаг 1: Получение кода авторизации <a name="шаг-1-получение-кода-авторизации"></a>
 
-Для начала нужно авторизацоваться на сайте OAuth 2.0 Mail.R под **Администратором или Владельцем** домена u получить код авторизации.
+Для начала нужно будет авторизацоваться на сайте OAuth 2.0 Mail.Ru под **Администратором или Владельцем** домена u получить код авторизации.
 
 *   **URL запроса:** `GET https://o2.mail.ru/login`
 *   **Параметры запроса:**
-    *   `response_type`: `code` (обязательный, указывает, что мы хотим получить код авторизации)
+    *   `response_type`: `code` (обязательный, указывает, что хотим получить код авторизации)
     *   `client_id`: `J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5` (идентификатор приложения) 
     *   `redirect_uri`: `https://localhost` (адрес, на который пользователь будет перенаправлен после авторизации)
     *   `scope`: `biz.api userinfo` (запрашиваемые права доступа, через пробел)
@@ -71,13 +72,14 @@ Postman — это популярное приложение с графичес
 ```
 https://o2.mail.ru/login?response_type=code&client_id=J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5&redirect_uri=https://localhost&scope=biz.api%20userinfo&state=randomstring123
 ```
-(Примечание: `%20` это кодированное представление пробела в URL)
+Примечание: `%20` это кодированное представление пробела в URL
 
-Этот запрос откроет страницу авторизации в браузере, возможно потребуется ввод логина и пароля.
+Этот запрос откроет страницу авторизации в браузере, возможно потребуется ввод логина и пароля **Администратором или Владельцем** домена.
 
 **Ответ:**
-Если пользователь успешно авторизуется и разрешит доступ, он будет перенаправлен на ваш `redirect_uri` с параметрами в адресной строке:
+Если пользователь успешно авторизуется и разрешит доступ, он будет перенаправлен на `redirect_uri` с параметрами в адресной строке:
 `{redirect_uri}?state={state}&code={authorization_code}`
+
 Пример: `https://localhost/?state=randomstring123&code=b42019a80b7d76b388b504cc4366e98425fcbd3e37363830`
 
 Полученный `{authorization_code}` (код авторизации) действителен 5 минут и понадобится на следующем шаге.
@@ -91,8 +93,8 @@ https://o2.mail.ru/login?response_type=code&client_id=J34ZMt9oJv3jnx4KuSf2E5RQTx
 *   **Тело запроса (Content-Type: application/x-www-form-urlencoded):**
     *   `grant_type`: `authorization_code` (обязательный, указывает, что мы обмениваем код авторизации)
     *   `code`: Код авторизации, полученный на Шаге 1.
-    *   `redirect_uri`: Тот же `redirect_uri`, который использовался на Шаге 1.
-*   **Аутентификация:** Basic HTTP Authentication. Имя пользователя — это ваш `client_id`, пароль — это ваш `client_secret`.
+    *   `redirect_uri`: `https://localhost` (тот же `redirect_uri`, который использовался на Шаге 1).
+*   **Аутентификация:** Basic HTTP Authentication. Имя пользователя — это `client_id`, пароль — это  `client_secret` (указаны в начале главы).
 
 **Пример для cURL:**
 Замените `КОД_АВТОРИЗАЦИИ` на полученный код авторизации в предыдущем шаге и выполните команду в терменале.
@@ -124,7 +126,7 @@ curl -X POST "https://o2.mail.ru/token" -d "grant_type=authorization_code&code=�
 }
 ```
 *   `access_token`: Токен доступа. Используется для авторизации запросов к API.
-*   `refresh_token`: Токен обновления. Используется для получения нового `access_token`, когда текущий истечет.
+*   `refresh_token`: Токен обновления. Используется для получения нового `access_token`, когда время жизни текущего истечет.
 *   `expires_in`: Время жизни `access_token` в секундах (например, 3600 секунд = 1 час).
 
 #### Шаг 3: Обновление токена доступа <a name="шаг-3-обновление-токена-доступа"></a>
@@ -136,7 +138,7 @@ curl -X POST "https://o2.mail.ru/token" -d "grant_type=authorization_code&code=�
 *   **Тело запроса (Content-Type: application/x-www-form-urlencoded):**
     *   `grant_type`: `refresh_token` (обязательный, указывает, что мы обновляем токен)
     *   `refresh_token`: Ваш `refresh_token`, полученный на Шаге 2.
-    *   `client_id`: `J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5` (идентификатор приложения) 
+    *   `client_id`: `J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5` (идентификатор приложения, указаный в начале главы) 
     
 
 **Пример для cURL:**
@@ -210,7 +212,9 @@ curl "https://o2.mail.ru/userinfo?access_token=ВАШ_ACCESS_TOKEN" | jq
 
 #### Шаг 5: Получение информации о доменах доступных текущему пользователю <a name="шаг-5-получение-информации-о-доменах-доступных-текущему-пользователю"></a>
 
-В большинстве запросов к API **biz.mail.ru** нужно будет указать `{domain_id}`, для этого получим список доменов доступных текущему пользователю и узнаем их `{domain_id}`. Запрос выполняется по базовому URL API `https://biz.mail.ru/api/v1/`
+В большинстве запросов к **API biz.mail.ru** нужно будет указать `{domain_id}`, для этого получим список доменов доступных текущему пользователю и узнаем их `id`. Запрос выполняется по базовому URL API **biz.mail.ru** `https://biz.mail.ru/api/v1/`.
+
+Полная информация по работе с API **biz.mail.ru** будет приведена далее в соответствующем разделе.
 
 *   **URL запроса:** `GET https://biz.mail.ru/api/v1/domains`
 *   **Метод:** `GET`
@@ -302,22 +306,16 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
     "is_trial": false,
   }
 ```
-Найдите в списке `id` соответствующий URL домена `name`и используйте его как `{domain_id}` в URL запросах к API biz.mail.ru.
+Найдите в списке `id` соответствующий URL домена `name`и используйте его как `{domain_id}` в URL запросах к API **biz.mail.ru**.
 
 
 #### Ошибки авторизации OAuth <a name="ошибки-авторизации-oauth"></a>
-В случае ошибок сервер авторизации вернет JSON с описанием проблемы. HTTP статус может быть 200 OK, 401 Unauthorized или 500 Internal Server Error.
+В случае неправильного заголовка авторизации возвращается HTTP статус 401, при возникновении внутренней ошибки сервера возвращается HTTP статус 500, в остальных случаях - HTTP статус 200. Ответ имеет JSON-формат.
 
-**Формат ответа об ошибке:**
-```json
-{
-  "error": "текстовый_код_ошибки",
-  "error_code": числовой_код_ошибки,
-  "error_description": "описание ошибки"
-}
-```
 **Пример:**
 ```json
+HTTP 200 OK
+
 {
   "error": "invalid_request",
   "error_code": 2,
@@ -326,13 +324,13 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
 ```
 **Основные коды ошибок:**
 *   `invalid_client` (1): Неверный `client_id` или `client_secret`.
-*   `invalid_request` (2): Неверные параметры, неправильный код авторизации или токен.
-*   `token_not_found` (6): Неправильный токен (например, истекший `access_token`). В этом случае необходимо заново пройти процедуру обновления токена.
+*   `invalid_request` (2): Неверные параметры запроса.
+*   `token_not_found` (6): Неправильный токен - Например, истекший `access_token`, в этом случае необходимо заново пройти процедуру обновления токена.
 
 ---
 
 ### 4. Работа с API biz.mail.ru <a name="работа-с-api-bizmailru"></a>
-После того как вы получили `access_token`, вы можете использовать его для выполнения запросов к основному API сервиса biz.mail.ru.
+После того как вы получили `access_token`, вы можете использовать его для выполнения запросов к основному API сервиса **biz.mail.ru**.
 
 #### Общие сведения <a name="общие-сведения-api"></a>
 *   **Базовый URL API:** `https://biz.mail.ru/api/v1/`
@@ -346,11 +344,11 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
 1.  **Параметры в URL (Path Parameters):**
     Некоторые идентификаторы (например, ID домена или пользователя) являются частью пути URL.
     Пример: `https://biz.mail.ru/api/v1/domain/{domain_id}/users/{user_id}`
-    Здесь `{domain_id}` и `{user_id}` нужно заменить на реальные значения.
+    Здесь `{domain_id}` и `{user_id}` нужно заменить на нужные значения.
 
 2.  **Параметры в строке запроса (Query Parameters):**
     Для `GET`-запросов параметры передаются в строке URL после знака `?`.
-    Пример: `GET /api/v1/test?parameter1=value1&parameter2=value2`
+    Пример: `GET https://biz.mail.ru/api/v1/test?parameter1=value1&parameter2=value2`
 
 3.  **Параметры в теле запроса (Body Parameters):**
     Для `POST`, `PUT` и других методов, изменяющих данные, параметры передаются в теле запроса. `Content-Type` заголовок указывает формат данных в теле.
@@ -381,8 +379,7 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
 *   **POST-запрос с `application/x-www-form-urlencoded`:**
     *   **cURL:**
         ```bash
-        curl -X POST "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN" \
-             -d "parameter1=value1&parameter2=value2"
+        curl -X POST "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN" -d "parameter1=value1&parameter2=value2"
         ```
     *   **Postman:**
         1.  Метод: `POST`
@@ -395,9 +392,7 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
 *   **POST-запрос с `application/json`:**
     *   **cURL:**
         ```bash
-        curl -X POST "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN" \
-             -H "Content-Type: application/json" \
-             -d '{"parameter1": "value1", "parameter2": "value2"}'
+        curl -X POST "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN" -H "Content-Type: application/json" -d '{"parameter1": "value1", "parameter2": "value2"}'
         ```
     *   **Postman:**
         1.  Метод: `POST`
@@ -410,9 +405,7 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
 *   **POST-запрос с `multipart/form-data` (например, для загрузки файла):**
     *   **cURL:**
         ```bash
-        curl -X POST "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN" \
-             -F "parameter1=value1" \
-             -F "file_parameter=@/путь/к/вашему/файлу.txt"
+        curl -X POST "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN" -F "parameter1=value1" -F "file_parameter=@/путь/к/вашему/файлу.txt"
         ```
     *   **Postman:**
         1.  Метод: `POST`
@@ -487,6 +480,7 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
 Если ваш запрос некорректен, API вернет ошибку.
 
 *   **HTTP код 400 (Bad Request):** Ошибка в данных запроса.
+
     **Ответ:**
     ```json
     {
