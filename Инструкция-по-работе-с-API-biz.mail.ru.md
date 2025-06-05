@@ -125,7 +125,7 @@ curl -X POST "https://o2.mail.ru/token" -d "grant_type=authorization_code&code=�
   "refresh_token": "b42019a80b7d76b388b504cc4366e98425fcbd3e37363830"
 }
 ```
-*   `access_token`: Токен доступа. Используется для авторизации запросов к API.
+*   `access_token`: Токен доступа. Используется для авторизации запросов к API
 *   `refresh_token`: Токен обновления. Используется для получения нового `access_token`, когда время жизни текущего истечет
 *   `expires_in`: Время жизни `access_token` в секундах (например, 3600 секунд = 1 час)
 
