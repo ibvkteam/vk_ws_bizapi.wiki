@@ -19,7 +19,7 @@ API (Application Programming Interface) — это набор правил и п
 Рассмотрим два популярных:
 
 #### Терминальная утилита cURL <a name="терминальная-утилита-curl"></a>
-cURL — это инструмент командной строки для передачи данных с использованием различных сетевых протоколов, включая HTTP и HTTPS, которые используются для API-запросов. Он предустановлен на большинстве Linux-систем и macOS, а для Windows его можно скачать.
+cURL — это инструмент командной строки терминала для передачи данных с использованием различных сетевых протоколов, включая HTTP и HTTPS, которые используются для API-запросов. Он предустановлен на большинстве Linux-систем и macOS, а для Windows его можно скачать.
 
 **Основной синтаксис:**
 `curl [опции] [URL]`
@@ -40,7 +40,7 @@ Postman — это популярное приложение с графичес
 3.  **Вкладка "Params":** Для GET-запросов здесь можно указать параметры URL (query parameters)
 4.  **Вкладка "Authorization":** Здесь настраиваются различные типы авторизации
 5.  **Вкладка "Headers":** Здесь можно добавить или изменить HTTP-заголовки
-6.  **Вкладка "Body":** Для POST, PUT и других запросов, передающих данные в теле. Здесь вы выбираете тип данных (например, `form-data`, `x-www-form-urlencoded`, `raw` (для JSON, XML, Text)) и вводите сами данные
+6.  **Вкладка "Body":** Для POST, PUT и других запросов, передающих данные в теле запроса. Здесь вы выбираете тип данных (например, `form-data`, `x-www-form-urlencoded`, `raw` (для JSON, XML, Text)) и вводите сами данные
 
 
 ---
@@ -65,7 +65,7 @@ Postman — это популярное приложение с графичес
     *   `client_id`: `J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5` (идентификатор приложения) 
     *   `redirect_uri`: `https://localhost` (адрес, на который пользователь будет перенаправлен после авторизации)
     *   `scope`: `biz.api userinfo` (запрашиваемые права доступа, через пробел)
-    *   `state`: Произвольная строка для защиты от CSRF-атак (сервер должен вернуть её без изменений).
+    *   `state`: Произвольная строка для защиты от CSRF-атак (сервер должен вернуть её без изменений)
 
 **Пример выполнения из адресной строки браузера:**
 
@@ -98,12 +98,12 @@ https://o2.mail.ru/login?response_type=code&client_id=J34ZMt9oJv3jnx4KuSf2E5RQTx
 *   **Аутентификация:** Basic HTTP Authentication. Имя пользователя — это `client_id`, пароль — это  `client_secret` (указаны в начале главы)
 
 **Пример для cURL:**
-Замените `КОД_АВТОРИЗАЦИИ` на полученный код авторизации в предыдущем шаге и выполните команду в терменале.
+Замените `КОД_АВТОРИЗАЦИИ` на полученный код авторизации в предыдущем шаге и выполните команду в терминале.
 ```bash
 curl -X POST "https://o2.mail.ru/token" -d "grant_type=authorization_code&code=КОД_АВТОРИЗАЦИИ&redirect_uri=https://localhost" -u "J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5:dJyVVMrC2cPftztWdXHjukt2SY97SZMT"
 ```
 
-**Как сделать в Postman:**
+**Как сделать запрос в Postman:**
 1.  Выберите метод `POST`
 2.  Введите URL: `https://o2.mail.ru/token`
 3.  Перейдите на вкладку "Authorization"
@@ -139,7 +139,7 @@ curl -X POST "https://o2.mail.ru/token" -d "grant_type=authorization_code&code=�
 *   **Тело запроса (Content-Type: application/x-www-form-urlencoded):**
     *   `grant_type`: `refresh_token` (обязательный, указывает, что мы обновляем токен)
     *   `refresh_token`: Ваш `refresh_token`, полученный на Шаге 2
-    *   `client_id`: `J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5` (идентификатор приложения, указаный в начале главы) 
+    *   `client_id`: `J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5` (идентификатор приложения, указанный в начале главы) 
     
 
 **Пример для cURL:**
@@ -148,7 +148,7 @@ curl -X POST "https://o2.mail.ru/token" -d "grant_type=authorization_code&code=�
 curl -X POST "https://o2.mail.ru/token" -d "grant_type=refresh_token&refresh_token=ВАШ_REFRESH_TOKEN&client_id=J34ZMt9oJv3jnx4KuSf2E5RQTxKmNbR5"
 ```
 
-**Как сделать в Postman:**
+**Как сделать запрос в Postman:**
 1.  Выберите метод `POST`
 2.  Введите URL: `https://o2.mail.ru/token`
 3.  Перейдите на вкладку "Body"
@@ -193,7 +193,7 @@ curl "https://o2.mail.ru/userinfo?access_token=ВАШ_ACCESS_TOKEN"
 curl "https://o2.mail.ru/userinfo?access_token=ВАШ_ACCESS_TOKEN" | jq
 ```
 
-**Как сделать в Postman:**
+**Как сделать запрос в Postman:**
 1.  Выберите метод `GET`
 2.  Введите URL: `https://o2.mail.ru/userinfo`
 3.  Перейдите на вкладку "Params"
@@ -220,7 +220,7 @@ curl "https://o2.mail.ru/userinfo?access_token=ВАШ_ACCESS_TOKEN" | jq
 *   **URL запроса:** `GET https://biz.mail.ru/api/v1/domains`
 *   **Метод:** `GET`
 *   **Параметры URL:**
-    *   `access_token`: Ваш действующий `access_token`.
+    *   `access_token`: Ваш действующий `access_token`
 
 **Пример выполнения из адресной строки браузера:**
 Замените `ВАШ_ACCESS_TOKEN` на действующий токен. 
@@ -238,7 +238,7 @@ curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN"
 curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN" | jq
 ```
 
-**Как сделать в Postman:**
+**Как сделать запрос в Postman:**
 1.  Выберите метод `GET`
 2.  Введите URL: `https://biz.mail.ru/api/v1/domains`
 3.  Перейдите на вкладку "Params"
@@ -326,7 +326,7 @@ HTTP 200 OK
 **Основные коды ошибок:**
 *   `invalid_client` (1): Неверный `client_id` или `client_secret`
 *   `invalid_request` (2): Неверные параметры запроса
-*   `token_not_found` (6): Неправильный токен - Например, истекший `access_token`, в этом случае необходимо заново пройти процедуру получения токена
+*   `token_not_found` (6): Токен для данного запроса не найден 
 
 ---
 
@@ -344,12 +344,13 @@ HTTP 200 OK
 
 1.  **Параметры в URL (Path Parameters):**
     Некоторые идентификаторы (например, ID домена или пользователя) являются частью пути URL.
-    Пример: `https://biz.mail.ru/api/v1/domain/{domain_id}/users/{user_id}`
-    Здесь `{domain_id}` и `{user_id}` нужно заменить на нужные значения.
+    
+    **Пример:** `https://biz.mail.ru/api/v1/domain/{domain_id}/users/{user_id}`
+    здесь `{domain_id}` и `{user_id}` нужно заменить на  значения `id` запрашиваемого домена и пользователя.
 
 2.  **Параметры в строке запроса (Query Parameters):**
     Для `GET`-запросов параметры передаются в строке URL после знака `?`.
-    Пример: `GET https://biz.mail.ru/api/v1/test?parameter1=value1&parameter2=value2`
+    **Пример:** `GET https://biz.mail.ru/api/v1/test?parameter1=value1&parameter2=value2`
 
 3.  **Параметры в теле запроса (Body Parameters):**
     Для `POST`, `PUT` и других методов, изменяющих данные, параметры передаются в теле запроса. `Content-Type` заголовок указывает формат данных в теле.
@@ -362,13 +363,13 @@ HTTP 200 OK
 **Примеры запросов:**
 
 *   **GET-запрос (получение данных):**
-    *   **cURL:**
-        ```bash
-        curl "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN&parameter1=value1"
-        ```
     *   **Браузер (адресная строка):**
         ```
         https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN&parameter1=value1
+        ```
+    *   **cURL:**
+        ```bash
+        curl "https://biz.mail.ru/api/v1/test?access_token=ВАШ_ACCESS_TOKEN&parameter1=value1"
         ```
     *   **Postman:**
         1.  Метод: `GET`
@@ -388,7 +389,7 @@ HTTP 200 OK
         3.  Вкладка "Body": выбрать `x-www-form-urlencoded`
             *   Key: `parameter1`, Value: `value1`
             *   Key: `parameter2`, Value: `value2`
-        4.  Вкладка "Headers": Postman автоматически добавит `Content-Type: application/x-www-form-urlencoded`.
+        4.  Вкладка "Headers": Postman автоматически добавит `Content-Type: application/x-www-form-urlencoded`
 
 *   **POST-запрос с `application/json`:**
     *   **cURL:**
@@ -419,13 +420,13 @@ HTTP 200 OK
 Каждый запрос к API (кроме запросов OAuth для получения токена) должен содержать ваш `access_token`. Его можно передать двумя способами:
 
 1.  **Как параметр строки запроса `access_token`:**
-    *   **cURL:**
-        ```bash
-        curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN"
-        ```
     *   **Браузер (для GET-запросов):**
         ```
         https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN
+        ```
+    *   **cURL:**
+        ```bash
+        curl "https://biz.mail.ru/api/v1/domains?access_token=ВАШ_ACCESS_TOKEN"
         ```
     *   **Postman:**
         Добавить `access_token` как параметр на вкладке "Params".
